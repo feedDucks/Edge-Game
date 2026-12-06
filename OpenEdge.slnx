@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OpenEdge.App/OpenEdge.App.csproj" />
+    <Project Path="src/OpenEdge.Cli/OpenEdge.Cli.csproj" />
+    <Project Path="src/OpenEdge.Core/OpenEdge.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/OpenEdge.Core.Tests/OpenEdge.Core.Tests.csproj" />
+  </Folder>
+</Solution>
