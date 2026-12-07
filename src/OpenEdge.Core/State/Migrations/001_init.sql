@@ -6,4 +6,3 @@ CREATE TABLE settings (
 CREATE TABLE vars  (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE flags (key TEXT PRIMARY KEY, set_at TEXT NOT NULL);
 CREATE TABLE ask_queue (key TEXT PRIMARY KEY, queued_at TEXT NOT NULL);
-CREATE TABLE schema_version (version INTEGER PRIMARY KEY);

@@ -16,7 +16,17 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="State\Migrations\*.sql" />
+    <EmbeddedResource Include="State\Migrations\*.sql" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Media\" />
+    <Folder Include="Devices\" />
+    <Folder Include="Audio\" />
+    <Folder Include="Mods\" />
+    <Folder Include="Safety\" />
+    <Folder Include="Session\" />
+    <Folder Include="Scripting\" />
   </ItemGroup>
 
 </Project>

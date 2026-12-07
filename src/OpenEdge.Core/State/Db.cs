@@ -7,23 +7,26 @@ namespace OpenEdge.Core.State
 {
     public sealed class Db
     {
-        private readonly string __connString;
+        private readonly string connString;
 
         public Db(string path)
         {
-            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            __connString = $"Data Source={path};Cache=Shared";
+            Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
+            connString = $"Data Source={path}";
             using var c = Open();
             using var cmd = c.CreateCommand();
-            cmd.CommandText = "PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON";
+            cmd.CommandText = "PRAGMA journal_mode=WAL";
             cmd.ExecuteNonQuery();
 
         }
 
         public SqliteConnection Open()
         {
-            var c = new SqliteConnection(__connString);
+            var c = new SqliteConnection(connString);
             c.Open();
+            using var cmd = c.CreateCommand();
+            cmd.CommandText = "PRAGMA foreign_keys=ON";
+            cmd.ExecuteNonQuery();
             return c;
         }
     }
