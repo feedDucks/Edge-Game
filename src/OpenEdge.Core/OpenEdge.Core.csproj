@@ -21,7 +21,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Media\" />
     <Folder Include="Devices\" />
     <Folder Include="Audio\" />
     <Folder Include="Mods\" />
