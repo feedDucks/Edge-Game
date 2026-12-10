@@ -17,6 +17,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="State\Migrations\*.sql" />
+	<EmbeddedResource Include="Content\settings.json" />
   </ItemGroup>
 
   <ItemGroup>
@@ -26,7 +27,6 @@
     <Folder Include="Mods\" />
     <Folder Include="Safety\" />
     <Folder Include="Session\" />
-    <Folder Include="Scripting\" />
   </ItemGroup>
 
 </Project>

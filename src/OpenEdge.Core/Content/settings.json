@@ -1,0 +1,297 @@
+{
+  "settings": [
+    {
+      "key": "humiliation",
+      "ask": true
+    },
+    { "key": "sph" },
+    {
+      "key": "virgin",
+      "ask": true
+    },
+    {
+      "key": "gay",
+      "ask": true
+    },
+    {
+      "key": "gayHumiliation",
+      "parent": "gay"
+    },
+    {
+      "key": "feet",
+      "ask": true
+    },
+    { "key": "sissy" },
+    {
+      "key": "petPlay",
+      "ask": true
+    },
+    {
+      "key": "petPlayAdvanced",
+      "parent": "petPlay",
+      "ask": true
+    },
+    { "key": "chastity" },
+    {
+      "key": "cei",
+      "ask": true
+    },
+    {
+      "key": "cuck",
+      "ask": true
+    },
+    {
+      "key": "findom",
+      "ask": true
+    },
+    {
+      "key": "censorship",
+      "ask": true
+    },
+    {
+      "key": "asmr",
+      "ask": true
+    },
+    {
+      "key": "hypno",
+      "ask": true
+    },
+    {
+      "key": "breathPlay",
+      "ask": true
+    },
+    {
+      "key": "anal",
+      "ask": true
+    },
+    {
+      "key": "cockControl",
+      "ask": true
+    },
+    {
+      "key": "outsideSession",
+      "ask": true
+    },
+    {
+      "key": "noVideo",
+      "noOff": true
+    },
+    {
+      "key": "taskScreen",
+      "ask": true
+    },
+    { "key": "devSessionTools" },
+    {
+      "key": "LOB",
+      "ask": true
+    },
+    {
+      "key": "canRemove",
+      "ask": true
+    },
+    {
+      "key": "string",
+      "ask": true
+    },
+    {
+      "key": "clothesPins",
+      "ask": true
+    },
+    {
+      "key": "cage",
+      "parent": "chastity"
+    },
+    {
+      "key": "wearingChastity",
+      "parent": "chastity",
+      "noOff": true
+    },
+    {
+      "key": "vibrator",
+      "parent": "chastity"
+    },
+    {
+      "key": "lostKey",
+      "parent": "chastity",
+      "noOff": true
+    },
+    {
+      "key": "toldAboutNecklace",
+      "parent": "chastity",
+      "noOff": true
+    },
+    {
+      "key": "plug",
+      "parent": "anal"
+    },
+    {
+      "key": "dildo",
+      "parent": "anal"
+    },
+    {
+      "key": "waterLube",
+      "parent": "anal"
+    },
+    {
+      "key": "collar",
+      "parent": "petPlay"
+    },
+    {
+      "key": "treats",
+      "parent": "petPlay"
+    },
+    {
+      "key": "pup",
+      "parent": "petPlay"
+    },
+    {
+      "key": "cat",
+      "parent": "petPlay"
+    },
+    { "key": "goon" },
+    { "key": "strobe" },
+    { "key": "gag" },
+    {
+      "key": "hadBlowJob",
+      "aliases": [ "hadBlowjob" ]
+    },
+    {
+      "key": "factualFirst",
+      "noOff": true
+    },
+    {
+      "key": "explanationFactualFirst",
+      "noOff": true
+    },
+    {
+      "key": "askedForName",
+      "noOff": true
+    },
+    {
+      "key": "safeWord",
+      "ask": true
+    },
+    {
+      "key": "edgeIntro",
+      "ask": true
+    },
+    {
+      "key": "edgeHold",
+      "ask": true
+    },
+    {
+      "key": "hands",
+      "ask": true
+    },
+    {
+      "key": "palming",
+      "ask": true
+    },
+    { "key": "removed" },
+
+    {
+      "key": "chastityTime",
+      "kind": "Numeric",
+      "parent": "chastity"
+    },
+    {
+      "key": "breathTime",
+      "kind": "Numeric",
+      "parent": "breathPlay"
+    },
+    {
+      "key": "taskTime",
+      "kind": "Numeric"
+    },
+    {
+      "key": "earlyLOB",
+      "kind": "Numeric",
+      "parent": "LOB"
+    },
+    {
+      "key": "lateLOB",
+      "kind": "Numeric",
+      "parent": "LOB"
+    },
+    {
+      "key": "censorIncrease",
+      "kind": "Numeric",
+      "parent": "censorship"
+    },
+    {
+      "key": "sessionLengthMod",
+      "kind": "Numeric"
+    },
+    {
+      "key": "videoMod",
+      "kind": "Numeric"
+    },
+    {
+      "key": "scoreMod",
+      "kind": "Numeric"
+    },
+    {
+      "key": "pronoun",
+      "kind": "Numeric"
+    },
+    {
+      "key": "noPorn",
+      "kind": "Numeric",
+      "parent": "outsideSession"
+    },
+    {
+      "key": "constantCei",
+      "kind": "Numeric",
+      "parent": "outsideSession"
+    },
+    {
+      "key": "plugHour",
+      "kind": "Numeric",
+      "parent": "outsideSession"
+    },
+    {
+      "key": "watchPorn",
+      "kind": "Numeric",
+      "parent": "outsideSession"
+    },
+    {
+      "key": "hypnoFiles",
+      "kind": "Numeric",
+      "parent": "outsideSession"
+    },
+    {
+      "key": "noVideoValue",
+      "kind": "Numeric",
+      "parent": "noVideo"
+    },
+
+    {
+      "key": "domTitle",
+      "kind": "Text"
+    },
+    {
+      "key": "guessName",
+      "kind": "Text"
+    },
+    {
+      "key": "cageType",
+      "kind": "Text",
+      "parent": "chastity"
+    },
+    {
+      "key": "chastityDate",
+      "kind": "Text",
+      "parent": "chastity"
+    },
+    {
+      "key": "petName",
+      "kind": "Text",
+      "parent": "petPlay"
+    },
+    {
+      "key": "subName",
+      "kind": "Text",
+      "parent": "petPlay"
+    }
+  ]
+}
