@@ -1,0 +1,22 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:OpenEdge.App.ViewModels"
+             x:Class="OpenEdge.App.Views.GameView"
+             x:DataType="vm:GameViewModel"
+             Background="Black">
+    <Grid>
+        <Image Source="{Binding CurrentImage}" Stretch="Uniform" />
+
+        <!-- Overlay controls -->
+        <StackPanel VerticalAlignment="Top" HorizontalAlignment="Left"
+                    Orientation="Horizontal" Spacing="8" Margin="16">
+            <Button Content="← Menu" Command="{Binding BackCommand}" Opacity="0.8" />
+            <Button Content="Next →" Command="{Binding ShowNextRandomCommand}" Opacity="0.8" />
+        </StackPanel>
+
+        <Border VerticalAlignment="Bottom" HorizontalAlignment="Center"
+                Background="#AA000000" CornerRadius="6" Padding="12,6" Margin="16">
+            <TextBlock Text="{Binding StatusText}" Foreground="White" />
+        </Border>
+    </Grid>
+</UserControl>

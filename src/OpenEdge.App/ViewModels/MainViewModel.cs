@@ -3,26 +3,33 @@ using CommunityToolkit.Mvvm.Input;
 using System;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
+using OpenEdge.App.Services;
 
 namespace OpenEdge.App.ViewModels;
 
 public partial class MainViewModel : ObservableObject
 {
+
+    private readonly MediaLibraryService _library = new();
+
+    [ObservableProperty]
+    private object? _currentView; // null = Main Menu
+
     [ObservableProperty]
     private string _statusMessage = string.Empty;
 
     [RelayCommand]
     private void StartGame()
     {
-        // TODO: Swap CurrentView to GameViewModel
         StatusMessage = "Starting game...";
+        CurrentView = new GameViewModel(_library, () => CurrentView = null);
     }
 
     [RelayCommand]
     private void OpenMediaSources()
     {
-        // TODO: Swap CurrentView to MediaSourcesViewModel
         StatusMessage = "Opening media sources...";
+        CurrentView = new LibraryViewModel(_library, () => CurrentView = null);
     }
 
     [RelayCommand]

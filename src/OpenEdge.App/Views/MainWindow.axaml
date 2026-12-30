@@ -8,8 +8,10 @@
         MinWidth="640" MinHeight="480"
         WindowStartupLocation="CenterScreen"
         Background="#121418">
+
     <Grid>
-        <Border Background="#1B1F27"
+        <Border IsVisible="{Binding CurrentView, Converter={x:Static ObjectConverters.IsNull}}"
+                Background="#1B1F27"
                 CornerRadius="12"
                 Padding="40,36"
                 Width="360"
@@ -65,5 +67,8 @@
                         CornerRadius="8" />
             </StackPanel>
         </Border>
+
+        <ContentControl Content="{Binding CurrentView}"/>
+
     </Grid>
 </Window>
