@@ -1,22 +1,69 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:OpenEdge.App.ViewModels"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="OpenEdge.App.Views.MainWindow"
         x:DataType="vm:MainViewModel"
-        Icon="/Assets/avalonia-logo.ico"
-        Title="OpenEdge.App">
+        Title="OpenEdge"
+        Width="960" Height="600"
+        MinWidth="640" MinHeight="480"
+        WindowStartupLocation="CenterScreen"
+        Background="#121418">
+    <Grid>
+        <Border Background="#1B1F27"
+                CornerRadius="12"
+                Padding="40,36"
+                Width="360"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                BoxShadow="0 12 32 0 #66000000">
+            <StackPanel>
+                <TextBlock Text="OpenEdge"
+                           FontSize="32"
+                           FontWeight="Bold"
+                           Foreground="#F3F4F6"
+                           HorizontalAlignment="Center"/>
+                
+                <TextBlock Text="Main Menu"
+                           FontSize="13"
+                           Foreground="#9CA3AF"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,12" />
 
-    <Design.DataContext>
-        <!-- This only sets the DataContext for the previewer in an IDE,
-             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
-        <vm:MainViewModel />
-    </Design.DataContext>
+                <Button Content="Start Game"
+                        Command="{Binding StartGameCommand}"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"
+                        Padding="0,12"
+                        FontSize="15"
+                        FontWeight="SemiBold"
+                        Background="#3B82F6"
+                        Foreground="White"
+                        CornerRadius="8" />
+                        
+                <Button Content="Media Sources"
+                        Command="{Binding OpenMediaSourcesCommand}"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"
+                        Padding="0,10"
+                        CornerRadius="8" />
 
-    <TextBox Text="{Binding Greeting}"
-             HorizontalAlignment="Center"
-             VerticalAlignment="Center" />
+                <Button Content="Settings"
+                        Command="{Binding OpenSettingsCommand}"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"
+                        Padding="0,10"
+                        CornerRadius="8" />
 
+                <Separator Margin="0,6" Background="#2D333F" />
+
+                <Button Content="Exit"
+                        Command="{Binding ExitCommand}"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"
+                        Padding="0,10"
+                        Foreground="#F87171"
+                        CornerRadius="8" />
+            </StackPanel>
+        </Border>
+    </Grid>
 </Window>
