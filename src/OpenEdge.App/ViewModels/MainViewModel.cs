@@ -7,7 +7,7 @@ using OpenEdge.App.Services;
 
 namespace OpenEdge.App.ViewModels;
 
-public partial class MainViewModel : ObservableObject
+public partial class MainViewModel : ViewModelBase
 {
 
     private readonly MediaLibraryService _library = new();

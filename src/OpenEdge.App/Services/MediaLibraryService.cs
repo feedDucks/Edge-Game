@@ -21,6 +21,8 @@ public class MediaLibraryService
     public List<string> Folders { get; private set; } = new();
     public List<MediaEntry> Items { get; private set; } = new();
 
+    private readonly Queue<MediaEntry> _bag = new();
+
     public MediaLibraryService()
     {
         var dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "OpenEdge");
@@ -66,6 +68,8 @@ public class MediaLibraryService
                     found.Add(new MediaEntry(file, MediaKind.Video));
             }
         }
+
+        _bag.Clear();
         Items = found;
     }
 
@@ -73,6 +77,14 @@ public class MediaLibraryService
     {
         if (Items.Count == 0) return null;
         return Items[_rng.Next(Items.Count)];
+    }
+
+    public MediaEntry? GetRandomItemBag()
+    {
+        if (Items.Count == 0) return null;
+        if (_bag.Count == 0)
+            foreach (var i in Items.OrderBy(_ => _rng.Next())) _bag.Enqueue(i);
+        return _bag.Dequeue();
     }
 
     private void Load()

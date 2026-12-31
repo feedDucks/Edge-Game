@@ -6,7 +6,7 @@ using OpenEdge.App.Services;
 
 namespace OpenEdge.App.ViewModels;
 
-public partial class LibraryViewModel : ObservableObject
+public partial class LibraryViewModel : ViewModelBase
 {
     private readonly MediaLibraryService _library;
     private readonly Action _goBack;

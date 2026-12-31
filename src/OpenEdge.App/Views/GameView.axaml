@@ -1,22 +1,32 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:OpenEdge.App.ViewModels"
+             xmlns:vlc="clr-namespace:LibVLCSharp.Avalonia;assembly=LibVLCSharp.Avalonia"
              x:Class="OpenEdge.App.Views.GameView"
              x:DataType="vm:GameViewModel"
              Background="Black">
+    
+    <UserControl.Resources>
+        <DataTemplate x:Key="Overlay" x:DataType="vm:GameViewModel">
+            <Grid>
+                <StackPanel VerticalAlignment="Top" HorizontalAlignment="Left" Orientation="Horizontal" Spacing="8" Margin="16">
+                    <Button Content="← Menu" Command="{Binding BackCommand}" Opacity="0.8" />
+                    <Button Content="Next →" Command="{Binding ShowNextRandomCommand}" Opacity="0.8" />
+                    <Button Content="Pause / Resume" Command="{Binding TogglePauseCommand}" Opacity="0.8" />
+                </StackPanel>
+                <Border VerticalAlignment="Bottom" HorizontalAlignment="Center" Background="#AA000000" CornerRadius="6" Padding="12,6" Margin="16">
+                    <TextBlock Text="{Binding StatusText}" Foreground="White" />
+                </Border>
+            </Grid>
+        </DataTemplate>
+    </UserControl.Resources>
+    
     <Grid>
-        <Image Source="{Binding CurrentImage}" Stretch="Uniform" />
+        <Image Source="{Binding CurrentImage}" Stretch="Uniform" IsVisible="{Binding !IsVideo}" />
+        <ContentControl Content="{Binding}" ContentTemplate="{StaticResource Overlay}" IsVisible="{Binding !IsVideo}" />
 
-        <!-- Overlay controls -->
-        <StackPanel VerticalAlignment="Top" HorizontalAlignment="Left"
-                    Orientation="Horizontal" Spacing="8" Margin="16">
-            <Button Content="← Menu" Command="{Binding BackCommand}" Opacity="0.8" />
-            <Button Content="Next →" Command="{Binding ShowNextRandomCommand}" Opacity="0.8" />
-        </StackPanel>
-
-        <Border VerticalAlignment="Bottom" HorizontalAlignment="Center"
-                Background="#AA000000" CornerRadius="6" Padding="12,6" Margin="16">
-            <TextBlock Text="{Binding StatusText}" Foreground="White" />
-        </Border>
+        <vlc:VideoView MediaPlayer="{Binding Player}" IsVisible="{Binding IsVideo}">
+            <ContentControl Content="{Binding}" ContentTemplate="{StaticResource Overlay}" />
+        </vlc:VideoView>
     </Grid>
 </UserControl>
