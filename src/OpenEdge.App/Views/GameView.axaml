@@ -13,10 +13,35 @@
                     <Button Content="← Menu" Command="{Binding BackCommand}" Opacity="0.8" />
                     <Button Content="Next →" Command="{Binding ShowNextRandomCommand}" Opacity="0.8" />
                     <Button Content="Pause / Resume" Command="{Binding TogglePauseCommand}" Opacity="0.8" />
+                    <Button Content="Stop (F5)" Command="{Binding StopSessionCommand}" HotKey="F5" />
                 </StackPanel>
-                <Border VerticalAlignment="Bottom" HorizontalAlignment="Center" Background="#AA000000" CornerRadius="6" Padding="12,6" Margin="16">
-                    <TextBlock Text="{Binding StatusText}" Foreground="White" />
-                </Border>
+                
+                <StackPanel VerticalAlignment="Bottom" HorizontalAlignment="Center" Spacing="8" Margin="16">
+                    <Border Background="#CC000000" CornerRadius="6" Padding="16,8">
+                        <TextBlock Text="{Binding DialogueText}" Foreground="White" FontSize="28" TextWrapping="Wrap" TextAlignment="Center" MaxWidth="900" />
+                    </Border>
+                    
+                    <ItemsControl ItemsSource="{Binding Choices}" HorizontalAlignment="Center">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <Button Content="{Binding}" Margin="4" Command="{Binding $parent[ItemsControl].((vm:GameViewModel)DataContext).ChooseCommand}" CommandParameter="{Binding}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    
+                    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                        <Ellipse Width="24" Height="24" Fill="HotPink" Opacity="{Binding Pulse}" />
+                        <TextBlock Text="{Binding SpeedText}" Foreground="White" VerticalAlignment="Center" />
+                    </StackPanel>
+                    
+                    <TextBlock Text="{Binding StatusText}" Foreground="#9CA3AF" HorizontalAlignment="Center" />
+                </StackPanel>
             </Grid>
         </DataTemplate>
     </UserControl.Resources>
