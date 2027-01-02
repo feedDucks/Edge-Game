@@ -9,7 +9,6 @@ namespace OpenEdge.Core.Scripting
 
     public static class ContentScanner
     {
-        /// <summary>Finds &lt;pack&gt;/(Scripts|Vocab)/(Base|Extend)/name.txt files under root.</summary>
         public static IEnumerable<ContentFile> Scan(string root)
         {
             foreach (var f in Directory.EnumerateFiles(root, "*.txt", SearchOption.AllDirectories))

@@ -14,7 +14,6 @@ namespace OpenEdge.Core.Scripting
             var extends = new List<string>();
             var blocks = new List<Block>();
 
-            // Same filtering as the legacy reader: drop blank lines and lines containing "//".
             var kept = new List<(int No, string Text)>();
             var raw = source.Replace("\r\n", "\n").Split('\n');
             for (int i = 0; i < raw.Length; i++)

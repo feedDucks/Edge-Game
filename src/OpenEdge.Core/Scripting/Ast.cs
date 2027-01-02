@@ -11,7 +11,7 @@ namespace OpenEdge.Core.Scripting
     public sealed record Token(TokenKind Kind, string Name, string Arg, string Raw);
 
     public enum LineKind { Text, Label, Button, HypnoCue }
-    /// <param name="Label">Label name for Label lines, button caption for Button lines.</param>
+
     public sealed record ScriptLine(LineKind Kind, int SourceLine, string Raw, IReadOnlyList<Token> Tokens, string Label = "");
 
     public sealed record Block(int SourceLine, IReadOnlyList<Token> Header, bool IsStart, bool IsEnd, IReadOnlyList<ScriptLine> Lines);

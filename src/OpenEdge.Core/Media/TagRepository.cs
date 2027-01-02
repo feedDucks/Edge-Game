@@ -41,7 +41,6 @@ public sealed class TagRepository(Db db)
             """, new { mediaId }).ToList();
     }
 
-    /// <summary>Adds a tag; removes others in the same exclusive group.</summary>
     public void Add(IEnumerable<string> mediaIds, string tag)
     {
         using var c = db.Open();

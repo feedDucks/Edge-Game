@@ -153,7 +153,6 @@ public sealed class DialoguePlayer(string contentRoot, string script, Func<strin
         })
     );
 
-    // arg looks like ">3:denied"
     private bool Compare(string arg)
     {
         var parts = arg[1..].Split(':');
